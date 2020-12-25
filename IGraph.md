@@ -22,15 +22,15 @@ Description of IGraph interface methods:
 
 * `IsEgdeExists(ObjectId source, ObjectId target, bool onlyInSourceGraph = true)`  - !!!!
 
-* `GetEdgeWeightType()` - return type of edge weight [EdgeWeightType]. Use this method to know right cast weight interface [IGraphInt], [IGraphFloat], [IMultiGraphInt], [IMultiGraphFloat].
+* `GetEdgeWeightType()` - return type of edge weight [EdgeWeightType](EdgeWeightType). Use this method to know right cast weight interface [IGraphInt](IGraphInt), [IGraphFloat](IGraphFloat), [IMultiGraphInt](IMultiGraphInt), [IMultiGraphFloat](IMultiGraphFloat).
 
-* `MakeBaseCopy(GraphCopyType type)` - made graph copy by type [GraphCopyType].
+* `MakeBaseCopy(GraphCopyType type)` - made graph copy by type [GraphCopyType](GraphCopyType).
 
 * `HasDirected()` - return true if graph has directed egdes. Graph can has directed and undirected edges.
 
 * `HasUndirected()` - return true if graph has undirected egdes. Graph can has directed and undirected edges. 
 
-* `IsMultiGraph()` - return true if graph is [multigraph].
+* `IsMultiGraph()` - return true if graph is [multigraph](https://en.wikipedia.org/wiki/Multigraph).
 
 * `ProcessDFS(IEnumStrategy* pEnumStrategy, ObjectId startedNode)`  - !!!
 
