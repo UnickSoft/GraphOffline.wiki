@@ -1,48 +1,47 @@
-Description of IGraph interface
+Description of IGraph interface methods:
 
-    // Get Nodes count.
-    virtual IndexType GetNodesCount() const = 0;
-    // Get Edges count.
-    virtual IndexType GetEdgesCount() const = 0;
-    // Get node of this graph.
-    virtual ObjectId GetNode(IndexType index) const = 0;
-    // Get node by id.
-    virtual ObjectId GetNode(const char* nodeId) const = 0;
-    // Return edge Id
-    virtual ObjectId GetEdge(ObjectId source, ObjectId target) const = 0;
-    // Get connected graph count.
-    virtual IndexType GetConnectedNodes(ObjectId source) const = 0;
-    // Get connected graph for this graph.
-    virtual ObjectId GetConnectedNode(ObjectId source, IndexType index) const = 0;
-    // Is edge exists.
-    virtual bool AreNodesConnected(ObjectId source, ObjectId target) const = 0;
-    // Return graph string Id.
-    virtual bool GetNodeStrId(ObjectId node, char* outBuffer, IndexType bufferSize) const = 0;
-    // Return edge string Id.
-    virtual bool GetEdgeStrId(ObjectId edge, char* outBuffer, IndexType bufferSize) const = 0;
-    // Is edge exists in input graph. It is not the same with AreNodesConnected.
-    virtual bool IsEgdeExists(ObjectId source, ObjectId target, bool onlyInSourceGraph = true) const = 0;
-    // Get weight real type
-    virtual EdgeWeightType GetEdgeWeightType() const = 0;
-    // Create copy of graph.
-    virtual IGraph* MakeBaseCopy(GraphCopyType type) const = 0;
-    // Has directed edges or not.
-    virtual bool HasDirected() const = 0;
-    // Has undirected edges or not.
-    virtual bool HasUndirected() const = 0;
-    // Has multi graph
-    virtual bool IsMultiGraph() const = 0;
-    // Run DFS and call callbacks.
-    virtual void ProcessDFS(IEnumStrategy* pEnumStrategy, ObjectId startedNode) const = 0;
-    // Remove edge from Graph. For undirected Graph it removes source -> target or target -> source
-    virtual void RemoveEdge(ObjectId source, ObjectId target) = 0;
-    // How many nodes are source for this node.
-    virtual IndexType GetSourceNodesNumber(ObjectId source) = 0;
-    // Add edge
-    virtual bool AddEdge(ObjectId source, ObjectId target, bool direct, const FloatWeightType& weight) = 0;
-    // Add node
-    virtual ObjectId AddNode(bool fake) = 0;
-    // Is fake node or not.
-    virtual bool IsFakeNode(ObjectId source) = 0;
-    // Return graph struct
-    virtual const char* PrintGraph() = 0;
+* `GetNodesCount()` - return number of nodes in graph
+
+* `GetEdgesCount()` - return number of edges in graph.
+
+* `GetNode(IndexType index)` - return NodeId by index. Indexes are from 0 to GetNodesCount() - 1
+
+* `GetNode(const char* nodeId)` - return NodeIf by text id.
+
+* `GetEdge(ObjectId source, ObjectId target)` - return EdgeId by connected nodes. Use NodeId for nodes.
+
+* `GetConnectedNodes(ObjectId source)` - number of nodes, which is connected this source. "Connected" mean you can go from source to another,
+
+* `GetConnectedNode(ObjectId source, IndexType index)` - return NodeId for node, connected with source by index. Indexes are from 0 to GetConnectedNodes(source) - 1
+
+* `AreNodesConnected(ObjectId source, ObjectId target)` - return true if you can go from source to target.
+
+* `GetNodeStrId(ObjectId node, char* outBuffer, IndexType bufferSize)` - copy node text id to outBuffer and return true if copy is success.
+
+* `GetEdgeStrId(ObjectId edge, char* outBuffer, IndexType bufferSize)` - copy edge text id to outBuffer and return true if copy is success.
+
+* `IsEgdeExists(ObjectId source, ObjectId target, bool onlyInSourceGraph = true)`  - !!!!
+
+* `GetEdgeWeightType()** - return type of edge weight [EdgeWeightType]. Use this method to know right cast weight interface [IGraphInt], [IGraphFloat], [IMultiGraphInt], [IMultiGraphFloat].
+
+* `MakeBaseCopy(GraphCopyType type)` - made graph copy by type [GraphCopyType].
+
+* `HasDirected()` - return true if graph has directed egdes. Graph can has directed and undirected edges.
+
+* `HasUndirected()` - return true if graph has undirected egdes. Graph can has directed and undirected edges. 
+
+* `IsMultiGraph()` - return true if graph is [multigraph].
+
+* `ProcessDFS(IEnumStrategy* pEnumStrategy, ObjectId startedNode)`  - !!!
+
+* `RemoveEdge(ObjectId source, ObjectId target)` - return egdes from source to target. For undirected edge it removes source to target edge or target to source edge.
+
+* `GetSourceNodesNumber(ObjectId source)` - !!!!
+
+* `AddEdge(ObjectId source, ObjectId target, bool direct, const FloatWeightType& weight)` - !!!
+
+* `AddNode(bool fake)` - add new Node. Node can be marked as fake for temporary nodes.
+
+* `IsFakeNode(ObjectId source)` - return true if node is fake.
+
+* `PrintGraph()` - print graph as text.
