@@ -1,4 +1,4 @@
-Algorithm is inherited from IAlgorithmEngine and IAlgorithmResult.
+IAlgorithm is inherited from IAlgorithmEngine and IAlgorithmResult.
 
 ## IAlgorithmEngine
 
