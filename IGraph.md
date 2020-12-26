@@ -32,7 +32,8 @@ Description of IGraph interface methods:
 
 * `IsMultiGraph()` - return true if graph is [multigraph](https://en.wikipedia.org/wiki/Multigraph).
 
-* `ProcessDFS(IEnumStrategy* pEnumStrategy, ObjectId startedNode)`  - !!!
+* `ProcessDFS(IEnumStrategy* pEnumStrategy, ObjectId startedNode)` - enumerate nodes/edges use 
+Depth-first search. Read more about [IEnumStrategy](IEnumStrategy).
 
 * `RemoveEdge(ObjectId source, ObjectId target)` - return egdes from source to target. For undirected edge it removes source to target edge or target to source edge.
 
