@@ -1,4 +1,4 @@
-IGraphInt adds methods to get integer weight of edges for IGraph. Cast to this interface only if IGraph's method GetEdgeWeightType returns WT_INT.
+IGraphInt adds methods to get integer weight of edges for [IGraph](IGraph). Cast to this interface only if [IGraph](IGraph)'s method GetEdgeWeightType returns WT_INT.
 
 * `GetEdgeWeight(ObjectId source, ObjectId target)` - return weight of edge from source to target.
 
