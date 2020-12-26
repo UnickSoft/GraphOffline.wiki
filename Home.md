@@ -2,6 +2,16 @@ Welcome to the GraphOffline developer wiki!
 
 There some developer information about classes/architecture.
 
+Base data class is [IGraph](IGraph). You can get all infromation about graph using [IGraph](IGraph)  . If you need to get weight of edges, you will need to cast it to [IGraphInt](IGraphInt), [IGraphFloat](IGraphFloat), [IMultiGraphInt](IMultiGraphInt), [IMultiGraphFloat](IMultiGraphFloat). If you want support multigraph you need to use [IMultiGraph](IMultiGraph). [IMultiGraph](IMultiGraph) contains additional methods use egdes of multigraph. 
+
+To create new algorithm you need to implement IAlgorithm. This interface contains two parts: 
+1. [IAlgorithmEngine](IAlgorithm) - provide information about parameters and calculate result.
+2. [IAlgorithmResult](IAlgorithm) - is used by [IReporter](IReporter) to generate report.
+
+To add new algoritm you also need update [IAlgorithmFactory](IAlgorithmFactory) to add your algorithm to _CreateAlgorithm private method.
+
+Here is detail information about base interfaces:
+
 * [IGraph](IGraph)  
 * [IAlgorithm](IAlgorithm)
 * [IReporter](IReporter)
@@ -12,3 +22,5 @@ There some developer information about classes/architecture.
 * [IMultiGraphInt](IMultiGraphInt)
 * [IMultiGraphFloat](IMultiGraphFloat)
 * [IAlgorithmFactory](IAlgorithmFactory)
+
+Write Issues to us, if you have questions.
