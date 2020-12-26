@@ -1,4 +1,4 @@
-IMultiGraphInt adds methods to get integer weight of edges for IMultiGraph. Cast to this interface only if IMultiGraphInt's method GetEdgeWeightType returns WT_INT.
+IMultiGraphInt adds methods to get integer weight of edges for IMultiGraph. Cast to this interface only if IMultiGraph's method GetEdgeWeightType returns WT_INT.
 
 * `GetEdgeWeight(ObjectId source, ObjectId target)` - return weight of edge from source to target.
 
