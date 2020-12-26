@@ -20,7 +20,7 @@ Description of IGraph interface methods:
 
 * `GetEdgeStrId(ObjectId edge, char* outBuffer, IndexType bufferSize)` - copy edge text id to outBuffer and return true if copy is success.
 
-* `IsEgdeExists(ObjectId source, ObjectId target, bool onlyInSourceGraph = true)`  - !!!!
+* `IsEgdeExists(ObjectId source, ObjectId target, bool onlyInSourceGraph = true)` - return true if edge from source target. If onlyInSourceGraph is true, it will check only edge from source to target for undirect edges (don't check edge from target to source).
 
 * `GetEdgeWeightType()` - return type of edge weight [EdgeWeightType](EdgeWeightType). Use this method to know right cast weight interface [IGraphInt](IGraphInt), [IGraphFloat](IGraphFloat), [IMultiGraphInt](IMultiGraphInt), [IMultiGraphFloat](IMultiGraphFloat).
 
@@ -37,9 +37,9 @@ Depth-first search. Read more about [IEnumStrategy](IEnumStrategy).
 
 * `RemoveEdge(ObjectId source, ObjectId target)` - return egdes from source to target. For undirected edge it removes source to target edge or target to source edge.
 
-* `GetSourceNodesNumber(ObjectId source)` - !!!!
+* `GetSourceNodesNumber(ObjectId target)` - return number of nodes which are source for target node.
 
-* `AddEdge(ObjectId source, ObjectId target, bool direct, const FloatWeightType& weight)` - !!!
+* `AddEdge(ObjectId source, ObjectId target, bool direct, const FloatWeightType& weight)` - add edge from source to target with params direct/undirect and weight.
 
 * `AddNode(bool fake)` - add new Node. Node can be marked as fake for temporary nodes.
 
